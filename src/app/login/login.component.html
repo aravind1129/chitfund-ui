@@ -1,0 +1,11 @@
+<div class="login-box">
+  <h2>Chit Fund Login</h2>
+  <form (ngSubmit)="submit()">
+    <input name="phone" [(ngModel)]="phone" placeholder="Mobile number" />
+    <input name="password" type="password" [(ngModel)]="password" placeholder="Password" />
+    <button type="submit">Login</button>
+  </form>
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

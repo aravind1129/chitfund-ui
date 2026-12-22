@@ -1,0 +1,86 @@
+<a routerLink="/admin">← Back to dashboard</a>
+
+@if (error()) { <p class="error">{{ error() }}</p> }
+
+@if (group(); as g) {
+  <h2>{{ g.name }} <small>({{ g.planName }}, {{ g.status }})</small></h2>
+  <p>Starts {{ g.startDate | date: 'dd MMM yyyy' }} · due on day {{ g.dueDay }} of each month</p>
+
+  <div class="legend">
+    <span class="chip paid">✓ Paid</span>
+    <span class="chip pending_verification">? Awaiting verification</span>
+    <span class="chip pending">· Pending</span>
+    <span class="chip rejected">✗ Rejected</span>
+  </div>
+
+  <div class="scroll">
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th class="sticky">Slot / Member</th>
+          @for (m of g.months; track m.monthNo) {
+            <th [title]="'Payout ' + m.payoutAmount">
+              M{{ m.monthNo }}<br /><small>{{ m.dueDate | date: 'dd MMM yy' }}</small>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (mem of g.members; track mem.slotNo) {
+          <tr>
+            <th class="sticky">{{ mem.slotNo }}. {{ mem.name }}</th>
+            @for (c of mem.cells; track c.monthNo) {
+              <td
+                [class]="'cell ' + c.status.toLowerCase()"
+                [title]="c.status"
+                (click)="select(mem, c)"
+              >{{ symbol(c.status) }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr>
+          <th class="sticky">Paid</th>
+          @for (m of g.months; track m.monthNo; let i = $index) {
+            <td>{{ paidCount(i) }}/{{ g.members.length }}</td>
+          }
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  @if (selected(); as s) {
+    <div class="panel">
+      <h3>{{ s.member.name }} · Month {{ s.cell.monthNo }}</h3>
+      <p>Phone: {{ s.member.phone }}</p>
+      <p>Status: <strong>{{ s.cell.status }}</strong></p>
+      <p>Due: {{ s.cell.amountDue | number }} · Paid: {{ s.cell.amountPaid | number }}</p>
+      @if (s.cell.paidOn) { <p>Paid on: {{ s.cell.paidOn | date: 'dd MMM yyyy' }}</p> }
+
+      @if (s.cell.status !== 'PAID') {
+        <p>
+          <label>Mode:
+            <select [value]="mode()" (change)="setMode($any($event.target).value)">
+              <option value="CASH">Cash</option>
+              <option value="UPI">UPI</option>
+              <option value="BANK_TRANSFER">Bank transfer</option>
+            </select>
+          </label>
+        </p>
+        <p>
+          <label>Reference:
+            <input [value]="reference()" (input)="reference.set($any($event.target).value)" placeholder="optional" />
+          </label>
+        </p>
+        <p>
+          <label>Paid on:
+            <input type="date" [value]="paidOn()" (change)="paidOn.set($any($event.target).value)" />
+          </label>
+        </p>
+        <button (click)="markPaid()" [disabled]="busy()">Mark paid</button>
+      }
+      <button (click)="selected.set(null)">Close</button>
+    </div>
+  }
+}

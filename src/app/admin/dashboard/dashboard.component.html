@@ -1,0 +1,38 @@
+<h2>Dashboard</h2>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (summary(); as s) {
+  <div class="cards">
+    <div class="card"><span>{{ s.activeGroups }}</span>Active groups</div>
+    <div class="card"><span>{{ s.completedGroups }}</span>Completed</div>
+    <div class="card"><span>{{ s.plans }}</span>Plans</div>
+    <div class="card"><span>{{ s.members }}</span>Members</div>
+  </div>
+}
+
+<h3>Groups</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th><th>Plan</th><th>Status</th><th>Start</th>
+      <th>Members</th><th>Paid</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (g of groups(); track g.id) {
+      <tr>
+        <td><a [routerLink]="['/admin/groups', g.id]">{{ g.name }}</a></td>
+        <td>{{ g.planName }}</td>
+        <td>{{ g.status }}</td>
+        <td>{{ g.startDate | date: 'dd MMM yyyy' }}</td>
+        <td>{{ g.memberCount }}</td>
+        <td>{{ g.paidPayments }} / {{ g.totalPayments }} ({{ percent(g) }}%)</td>
+      </tr>
+    } @empty {
+      <tr><td colspan="6">No groups yet</td></tr>
+    }
+  </tbody>
+</table>

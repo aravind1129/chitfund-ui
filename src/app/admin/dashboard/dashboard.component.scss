@@ -1,0 +1,9 @@
+.cards { display: flex; gap: 16px; margin-bottom: 24px; }
+.card {
+  background: #f1f5fb; border-radius: 8px; padding: 16px 24px; min-width: 120px;
+  display: flex; flex-direction: column;
+}
+.card span { font-size: 28px; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #ddd; }
+.error { color: red; }

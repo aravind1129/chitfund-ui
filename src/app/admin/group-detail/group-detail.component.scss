@@ -1,0 +1,20 @@
+.scroll { overflow: auto; max-height: 65vh; border: 1px solid #ddd; }
+.matrix { border-collapse: collapse; font-size: 13px; }
+.matrix th, .matrix td { border: 1px solid #e3e3e3; padding: 4px 8px; text-align: center; white-space: nowrap; }
+.matrix thead th { position: sticky; top: 0; background: #f1f5fb; z-index: 2; }
+.matrix .sticky { position: sticky; left: 0; background: #fff; text-align: left; z-index: 1; }
+.matrix thead .sticky { z-index: 3; background: #f1f5fb; }
+.cell { cursor: pointer; min-width: 36px; }
+.cell.paid { background: #d4f4dd; color: #14532d; }
+.cell.pending { background: #fff; color: #999; }
+.cell.pending_verification { background: #fff0c2; color: #7a5b00; }
+.cell.rejected { background: #fbd5d5; color: #8a1c1c; }
+.legend { display: flex; gap: 8px; margin: 12px 0; }
+.chip { padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.chip.paid { background: #d4f4dd; }
+.chip.pending { background: #eee; }
+.chip.pending_verification { background: #fff0c2; }
+.chip.rejected { background: #fbd5d5; }
+.panel { margin-top: 16px; padding: 12px 16px; border: 1px solid #ccd; border-radius: 8px; max-width: 360px; }
+.panel button { margin-right: 8px; }
+.error { color: red; }

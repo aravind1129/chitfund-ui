@@ -1,0 +1,19 @@
+<header class="topbar">
+  <strong>Chit Fund</strong>
+
+  <nav>
+    @if (auth.isAdmin()) {
+      <a routerLink="/admin" routerLinkActive="active">Dashboard</a>
+    } @else {
+      <a routerLink="/me" routerLinkActive="active">My Groups</a>
+    }
+  </nav>
+
+  <span class="spacer"></span>
+  <span>{{ auth.user()?.name }} ({{ auth.user()?.role }})</span>
+  <button (click)="auth.logout()">Logout</button>
+</header>
+
+<main class="content">
+  <router-outlet />
+</main>
